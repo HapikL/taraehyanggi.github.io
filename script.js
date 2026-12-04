@@ -1097,7 +1097,7 @@ function renderCalendar() {
             holidayElement.textContent =
                 holidayName;
 
-            dayElement.appendChild(
+            numberElement.appendChild(
                 holidayElement
             );
         }
