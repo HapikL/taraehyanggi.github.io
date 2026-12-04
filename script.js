@@ -1072,6 +1072,36 @@ function renderCalendar() {
         numberElement.textContent =
             displayDay;
 
+        /* 공휴일 표시 */
+
+        const holidayName =
+            getHolidayName(dateString);
+
+        if (holidayName) {
+
+            dayElement.classList.add(
+                'holiday-cell'
+            );
+
+            numberElement.classList.add(
+                'holiday-number'
+            );
+
+            const holidayElement =
+                document.createElement('div');
+
+            holidayElement.classList.add(
+                'holiday-name'
+            );
+
+            holidayElement.textContent =
+                holidayName;
+
+            dayElement.appendChild(
+                holidayElement
+            );
+        }
+
 
         /* 유목민 여부
            해당 날짜에 O 일정이 하나라도 있으면
