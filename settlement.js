@@ -516,7 +516,7 @@ headerLogoutButton.addEventListener(
    평일:
    1명당 10,000원
 
-   토 / 일:
+   토 / 일 / 공휴일:
    1명당 12,000원
 
 
@@ -542,9 +542,10 @@ function getEventPrice(
         date.getDay();
 
 
-    const weekend =
+     const weekend =
         weekday === 0 ||
-        weekday === 6;
+        weekday === 6 ||
+        isHoliday(event.start_date);
 
 
 const isNomad =
